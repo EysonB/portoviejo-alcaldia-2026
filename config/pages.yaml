@@ -1,0 +1,194 @@
+# Universo de páginas Facebook — Portoviejo EE 2026
+# category: oficial | medio | institucional | comunitario | otro
+# fb_url: SOLO si está verificado manualmente — NO inventar URLs.
+# status: active | verify_url | inactive
+# Trabajo manual: al confirmar cada página en Facebook, rellenar fb_url.
+
+pages:
+  # === OFICIALES CANDIDATOS (verificar URLs en Facebook) ===
+  - name: "Héctor Párraga"
+    category: oficial
+    candidate: parraga
+    status: verify_url
+    notes: "Buscar página oficial de campaña (no confundir con perfiles personales)."
+
+  - name: "Jaime Leonel Muñoz"
+    category: oficial
+    candidate: munoz
+    status: verify_url
+    notes: "Candidato ADN. Puede ser página personal o de campaña."
+
+  - name: "Isaac Avellán"
+    category: oficial
+    candidate: avellan
+    status: verify_url
+
+  - name: "María José Fernández"
+    category: oficial
+    candidate: fernandez
+    status: verify_url
+    notes: "Puede aparecer como 'MJ Fernández' o 'Fernández Portoviejo'."
+
+  - name: "Juan José Peña"
+    category: oficial
+    candidate: pena
+    status: verify_url
+
+  - name: "Mauricio Navia"
+    category: oficial
+    candidate: navia
+    status: verify_url
+
+  - name: "Dennys Guillén"
+    category: oficial
+    candidate: guillen
+    status: verify_url
+
+  # === MOVIMIENTOS / ALIANZAS ===
+  - name: "Somos Manabas"
+    category: oficial
+    candidate: parraga
+    status: verify_url
+
+  - name: "ADN Ecuador"
+    category: oficial
+    candidate: munoz
+    status: verify_url
+    notes: "Página nacional ADN — filtrar solo posts de Portoviejo."
+
+  - name: "Unidad Popular Ecuador"
+    category: oficial
+    candidate: avellan
+    status: verify_url
+    notes: "Nacional. Filtrar Portoviejo."
+
+  - name: "Caminantes"
+    category: oficial
+    candidate: fernandez
+    status: verify_url
+    notes: "OJO: líder Casanova va por prefectura. Filtrar posts de alcaldía."
+
+  - name: "Gente Nueva"
+    category: oficial
+    candidate: navia
+    status: verify_url
+
+  - name: "EXU Ecuador"
+    category: oficial
+    candidate: guillen
+    status: verify_url
+
+  - name: "Unidos Somos Más"
+    category: oficial
+    candidate: pena
+    status: verify_url
+
+  # === MEDIOS ===
+  - name: "El Diario"
+    category: medio
+    candidate: null
+    status: verify_url
+    notes: "Cobertura Portoviejo/Manabí. elfadiario.ec / eldiario.ec"
+
+  - name: "Ecuavisa"
+    category: medio
+    candidate: null
+    status: verify_url
+
+  - name: "El Universo"
+    category: medio
+    candidate: null
+    status: verify_url
+
+  - name: "Manabí Noticias"
+    category: medio
+    candidate: null
+    status: verify_url
+    notes: "manabinoticias.com — fuerte cobertura local."
+
+  - name: "Studio 92.9"
+    category: medio
+    candidate: null
+    status: verify_url
+    notes: "studiodigitalec.com"
+
+  - name: "TC Televisión"
+    category: medio
+    candidate: null
+    status: verify_url
+
+  - name: "El Telégrafo"
+    category: medio
+    candidate: null
+    status: verify_url
+
+  - name: "Radio Exitos"
+    category: medio
+    candidate: null
+    status: verify_url
+
+  - name: "CNE Ecuador"
+    category: institucional
+    candidate: null
+    status: verify_url
+    notes: "Debate 23 nov — capturar transmisión y reacciones."
+
+  - name: "CNE Manabí"
+    category: institucional
+    candidate: null
+    status: verify_url
+    notes: "Emisión debate alcalde Portoviejo 23 nov."
+
+  # === INSTITUCIONALES / PODER ACTUAL ===
+  - name: "Municipio de Portoviejo"
+    category: institucional
+    candidate: null
+    status: verify_url
+
+  - name: "Javier Pincay"
+    category: institucional
+    candidate: null
+    status: verify_url
+    notes: "ALCALDE ACTUAL (no ex). No reelegible. Respaldó a Párraga. Mucha tracción."
+
+  - name: "Portovivienda"
+    category: institucional
+    candidate: parraga
+    status: verify_url
+    notes: "Empresa pública que dirigía Párraga."
+
+  # === COMUNIDAD / INTERÉS (buscar en Facebook) ===
+  - name: "Portoviejo"
+    category: comunitario
+    candidate: null
+    status: verify_url
+    notes: "Grupos/pages de ciudad. Alto volumen de política local."
+
+  - name: "Portoviejo Informado"
+    category: comunitario
+    candidate: null
+    status: verify_url
+
+  - name: "Manabí"
+    category: comunitario
+    candidate: null
+    status: verify_url
+
+  - name: "Comerciantes Portoviejo"
+    category: comunitario
+    candidate: null
+    status: verify_url
+    notes: "Sector que Párraga visitó día 1 de campaña."
+
+# Categorías de captura manual prioritaria
+capture_priority:
+  day1_2026_11_25:
+    - "posts_top_semana"      # últimos 7 días, posts con más reacciones de ~10 páginas top
+    - "debate_23_nov"         # posts del debate en CNE Manabí + medios
+    - "pincay_paraga"         # vínculo continuidad
+  day2_2026_11_26:
+    - "cierre_campana"        # último día de campaña
+    - "posts_top_semana"
+  post_silencio_2026_11_27_plus:
+    - "resultados_29_nov"
+    - "reacciones_resultado"

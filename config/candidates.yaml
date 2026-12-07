@@ -1,0 +1,105 @@
+# Candidatos a Alcaldía de Portoviejo — Elecciones Seccionales 29 nov 2026
+# Fuente: CNE / Voto Informado + El Diario (11-12 nov 2026) + debate CNE 23 nov 2026
+# Nombres en papeleta pueden variar en grafía (Denis/Dennys, Mauricio/Maurizio):
+# confirmar en votoinformado.cne.gob.ec antes del informe final.
+
+election:
+  date: "2026-11-29"
+  canton: Portoviejo
+  province: Manabí
+  period: "2027-2031"
+  campaign_start: "2026-11-12"
+  campaign_end: "2026-11-26"
+  silence_start: "2026-11-27"
+  debate_date: "2026-11-23"
+  assumption_date: "2027-05-14"
+  registered_voters_portoviejo: 259066  # El Diario, 11 nov 2026 — contrastar CNE
+  source_notes:
+    - "https://www.eldiario.ec/portoviejo/por-quien-vas-a-votar-estos-son-los-siete-candidatos-a-alcalde-de-portoviejo-11112026/"
+    - "https://www.eluniverso.com/noticias/ecuador/candidatos-a-alcalde-de-portoviejo-2026-quienes-son-nota/"
+    - "https://www.cne.gob.ec/planes-de-trabajo-y-candidaturas-de-las-elecciones-2027-se-encuentran-disponibles-en-la-plataforma-voto-informado/"
+
+candidates:
+  - id: parraga
+    ballot_name: "Héctor Javier Párraga"
+    full_name: "Héctor Javier Párraga Rivadeneira"
+    movement: "Somos Manabas"
+    alliance: "Centro Democrático (1) / Avanza (8) / Soy Manaba (61) / Machete (63)"
+    lists: [1, 8, 61, 63]
+    gender: M
+    notes: "Gerente de Portovivienda; respaldado por alcalde Javier Pincay (continuidad)."
+
+  - id: munoz
+    ballot_name: "Jaime Leonel Muñoz"
+    full_name: "Jaime Leonel Muñoz Zambrano"
+    movement: "ADN"
+    alliance: "Acción Democrática Nacional"
+    lists: [7]
+    gender: M
+    notes: "El Universo (sep 2026) lo listó como 'Jaime Muñoz'. Confirmar grafía exacta en Voto Informado."
+
+  - id: avellan
+    ballot_name: "Isaac Avellán"
+    full_name: "Isaac Avellán"
+    movement: "La Unidad Despega"
+    alliance: "Unidad Popular (2) / PID (4)"
+    lists: [2, 4]
+    gender: M
+    notes: "Abogado laboralista. Keywords: usar 'Unidad Despega' Y 'Unidad Popular'."
+
+  - id: fernandez
+    ballot_name: "María José Fernández"
+    full_name: "María José Fernández"
+    movement: "Caminantes"
+    alliance: "Caminantes (62) / Portoviejo Renace Contigo"
+    lists: [62]
+    gender: F
+    notes: "Exvicealcaldesa. Única mujer. OJO: Agustín Casanova (líder Caminantes) va por PREFECTURA — no mezclar keywords."
+
+  - id: pena
+    ballot_name: "Juan José Peña"
+    full_name: "Juan José Peña"
+    movement: "Unidos Somos Más"
+    alliance: "PSE (17) / Decide (64) / Sí Podemos (72)"
+    lists: [72, 17, 64]
+    gender: M
+    notes: "Concejal y docente universitario. Nombre muy común — requiere +Portoviejo o +movimiento."
+
+  - id: navia
+    ballot_name: "Mauricio Navia"
+    full_name: "Mauricio Navia Mendoza"
+    movement: "Gente Nueva"
+    alliance: "Movimiento Gente Nueva"
+    lists: [97]
+    gender: M
+    notes: "Médico cirujano. Grafía 'Maurizio' aparece en cobertura de debate; confirmar en Voto Informado."
+
+  - id: guillen
+    ballot_name: "Dennys Guillén"
+    full_name: "Dennys Guillén"
+    movement: "EXU/D"
+    alliance: "Expresión, Unidad y Democracia"
+    lists: [120]
+    gender: M
+    notes: "Grafía papeleta: Dennys (confirmado por usuario). Prensa también usa 'Denis'."
+
+# Contexto no-alcaldía (NO incluir en análisis de alcaldía)
+related_races:
+  - id: casanova_prefecto
+    name: "Agustín Casanova Cedeño"
+    race: "Prefecto de Manabí"
+    movement: "Unidos para Progresar (Caminantes + PSC, listas 62+6)"
+    exclude_from: "alcaldia_keywords"
+    notes: "Exalcalde de Portoviejo y líder de Caminantes. Su actividad NO debe contaminar keywords de Fernández."
+
+  - id: pincay_actual
+    name: "Javier Pincay"
+    office: "Alcalde actual de Portoviejo (hasta 14 may 2027)"
+    status: "No reelegible (derechos políticos suspendidos por TCE)"
+    notes: "Respalda a Párraga. Página con mucha tracción — categorizar como institucional/actualidad."
+
+  - id: debate_cne
+    event: "Debate obligatorio Alcaldía Portoviejo"
+    date: "2026-11-23"
+    venue: "Universidad San Gregorio de Portoviejo"
+    broadcast: "CNE Manabí (Facebook + YouTube)"

@@ -1,0 +1,65 @@
+# Rúbrica de clasificación de páginas — Portoviejo EE 2026
+# Uso: al agregar filas a report/registro_posts.csv y a config/pages.yaml.
+# Los dominios de tipo_pagina/ventana/alineamiento son un espejo de lo que
+# valida src/analyze/validate_registry.py (regla E3) — mantener sincronizados.
+
+version: 1
+
+tipo_pagina:
+  medio:
+    definicion: "Emisora, portal, periódico o perfil-noticia que publica información/contenido de forma institucional."
+    ejemplos: ["La Roja Manabí TV", "Radio SONO ONDA 99.7", "DatoFlash", "PortOnline"]
+  influencer_opinion:
+    definicion: "Persona con audiencia propia que opina/comenta (perfil personal o marca personal), no es medio institucional."
+    ejemplos: ["Ulbio Solorzano", "Rosita Gabriela Guillen Alvarez"]
+  grupo:
+    definicion: "Grupo de Facebook de discusión (no perfil ni página)."
+    ejemplos: []
+  candidato_partido:
+    definicion: "Página oficial de un candidato, su movimiento o partido."
+    ejemplos: ["Leonel Munoz (pagina oficial)", "María José Fernández (reel oficial)"]
+  pendiente:
+    definicion: "Sin clasificar todavía — resolver antes del informe final."
+
+alineamiento:
+  # Patrón observado: oficiales/aliados etiquetados con id de candidato;
+  # los demás usan estados simples. Valores válidos E3 según validate_registry:
+  oficial:<id>:
+    definicion: "Página oficial (autodeclarada en bio/enlace) del candidato <id>."
+    evidencia: "Autodeclaración en la página; sin interpretación."
+  aliada:<id>:
+    definicion: "Respaldo de forma consistente a <id> sin ser su página oficial."
+    evidencia: "≥2 señales: apoyo explícito repetido, eslogans/hashtag de campaña, invitación a votar por <id>."
+  sospechosa:
+    definicion: "Indicios de sesgo hacia un candidato con evidencia insuficiente para aliada."
+    evidencia: "1 señal aislada o patrón no confirmado; no usar para análisis de sesgo."
+  objetivo:
+    definicion: "Página objetivo del muestreo sin alineamiento identificado (cubre la campaña sin sesgo aparente)."
+    evidencia: "0 señales de alineamiento tras revisión."
+  pendiente:
+    definicion: "Alineamiento sin resolver — falta evidencia."
+
+ventana:
+  campana: "Publicación dentro del periodo de campaña (previo al 29-nov-2026)."
+  posresultados: "Publicación posterior a los resultados."
+  contexto: "Publicación no electoral directa usada como control/contexto."
+
+# --- Criterios de inclusión en la muestra (coinciden con validate_registry) ---
+criterios_inclusion:
+  - "Comentarios reportados >= 100 por post (regla E5)."
+  - "Ventana correcta según fecha de publicación (E3)."
+  - ">= 15 posts con incluir=si para el análisis principal (MIN_POSTS_SI)."
+  - "Ninguna página concentra > 30% de los comentarios de incluir=si (W1: diversidad de fuentes)."
+  - "Sin duplicados de post_url (E4); motivo obligatorio cuando incluir=no (E6)."
+  - "Cobertura de comentarios por post documentada (capturados/reportados); ~51% histórica es esperada y se reporta como limitación."
+
+# --- Correspondencia con config/pages.yaml ---
+mapeo_pages_yaml:
+  category: "oficial | medio | institucional | comunitario | otro (categoría propia, distinta del tipo_pagina del registro)."
+  candidate: "id de candidato dueño/afín si aplica; si no, ausente."
+  status: "verify_url (falta confirmar fb_url) | descartado | verificado."
+  nota: "Un candidato no oficial en el registro puede ser 'oficial' en pages.yaml solo si es su página biográfica verificada; en duda → verify_url."
+
+notas:
+  - "tipo_pagina=pendiente o alineamiento=pendiente en una fila incluir=si es advertencia (W), no error, pero debe resolverse antes del informe."
+  - "posts_tagged asigna candidate_mentions del post por texto (message_snippet) y page_name del dueño; una página aliada NO hace mención del candidato automáticamente."

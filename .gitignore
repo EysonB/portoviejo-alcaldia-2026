@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datos con texto de comentarios / posible PII (nunca publicar)
+data/raw/
+data/processed/
+data/eval/
+
+# Sesión Facebook y sal de seudonimización (nunca commitear)
+.auth/
+fb_state.json
+salt
+
+# Entorno
+.env
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml

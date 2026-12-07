@@ -1,0 +1,186 @@
+# Keywords de mención por candidato — Portoviejo EE 2026
+# Regla de desambiguación: la mención solo cuenta si el nombre aparece
+# JUNTO con al menos un "context" (a menos que el nombre sea lo bastante único).
+# negative_terms excluyen menciones de otras contiendas/ruido.
+
+candidates:
+  parraga:
+    required_any_name:
+      - "Héctor Párraga"
+      - "Hector Parraga"
+      - "Párraga"
+      - "Parraga"
+      - "Héctor Javier Párraga"
+    context_any:
+      - "Portoviejo"
+      - "alcald"
+      - "Somos Manabas"
+      - "Somos Manaba"
+      - "Pincay"          # vínculo de continuidad
+      - "Portovivienda"
+    negative_terms:
+      - "Casanova"        # no aplica realmente, red de seguridad
+    notes: "Apellido poco común en Manabí — baja probabilidad de falso positivo, pero mantener contexto."
+
+  munoz:
+    required_any_name:
+      - "Jaime Leonel Muñoz"
+      - "Leonel Muñoz"
+      - "LeonelMunoz"     # hashtag/sin espacio
+      - "Jaime Muñoz"
+      - "Muñoz Zambrano"
+      - "Leonel Muñoz Zambrano"
+    context_any:
+      - "Portoviejo"
+      - "ADN"
+      - "Acción Democrática Nacional"
+      - "accion democratica nacional"
+      - "alcald"
+      - "lista 7"
+      - "lista7"
+    negative_terms:
+      - "Marcos Zambrano"  # candidato ADN a prefectura
+      - "Zambrano Zambrano"
+    notes: "ADN también postula a prefecto (Marcos Zambrano). Excluir."
+
+  avellan:
+    required_any_name:
+      - "Isaac Avellán"
+      - "Isaac Avellan"
+      - "Avellán"
+      - "Avellan"
+    context_any:
+      - "Portoviejo"
+      - "Unidad Despega"
+      - "Unidad Popular"
+      - "Despega"
+      - "alcald"
+    negative_terms: []
+    notes: "Usar ambos nombres de alianza: 'La Unidad Despega' y 'Unidad Popular'."
+
+  fernandez:
+    required_any_name:
+      - "María José Fernández"
+      - "Maria Jose Fernandez"
+      - "María J. Fernández"
+      - "MJ Fernández"
+      - "Fernández Caminantes"
+    context_any:
+      - "Portoviejo"
+      - "Caminantes"
+      - "alcald"
+      - "Plan Renacer"
+      - "vicealcaldesa"
+      - "lista 62"
+      - "lista62"
+    negative_terms:
+      - "Casanova"
+      - "prefecto"
+      - "prefectura"
+      - "Agustín"
+      - "Agustin"
+    notes: "NOMBRE COMÚN. Nombre completo (2+ tokens) ya no exige contexto en posts electorales; apellidos sueltos no son alias. Excluir toda mención de Casanova/prefectura."
+
+  pena:
+    required_any_name:
+      - "Juan José Peña"
+      - "Juan Jose Pena"
+      - "J.J. Peña"
+      - "JJ Peña"
+      - "Juan J. Peña"
+    required_exact:      # sin variante sin-acentos (evita "vale la pena")
+      - "Peña"           # apellido suelto; exige context_any o election_context
+    context_any:
+      - "Portoviejo"
+      - "Unidos Somos Más"
+      - "Unidos Somos Mas"
+      - "alcald"
+      - "concejal"
+      - "PSE"
+      - "Sí Podemos"
+      - "Si Podemos"
+      - "lista 72"
+      - "lista72"
+      - "lista 17"
+      - "lista 64"
+    negative_terms: []
+    notes: "NOMBRE COMÚN. Nombre completo (2+ tokens) ya no exige contexto en posts electorales; apellido 'Peña' suelto nunca es alias."
+
+  navia:
+    required_any_name:
+      - "Mauricio Navia"
+      - "Maurizio Navia"
+      - "Navia Mendoza"
+      - "Navia"
+    context_any:
+      - "Portoviejo"
+      - "Gente Nueva"
+      - "alcald"
+      - "lista 97"
+      - "lista97"
+      - "cirujano"
+    negative_terms: []
+    notes: "Grafías Mauricio/Maurizio ambas válidas."
+
+  guillen:
+    required_any_name:
+      - "Denis Guillén"
+      - "Denis Guiken"    # typo defensivo
+      - "Dennys Guillén"
+      - "Dennis Guillén"
+      - "Denny Guillen"   # variante 1 n
+      - "Denny Guillén"
+      - "DennysGuillen"   # sin espacio (hashtag)
+      - "DenisGuillen"
+      - "DennyGuillen"
+      - "Guillén EXU"
+      - "Guillen EXU"
+      - "Denis Guiken"
+      - "Guillén"        # apellido suelto; exige context_any o election_context
+    context_any:
+      - "Portoviejo"
+      - "EXU"
+      - "Expresión, Unidad"
+      - "Expresion, Unidad"
+      - "alcald"
+      - "lista 120"
+      - "lista120"
+    negative_terms: []
+    notes: "Grafías Denis/Dennys/Denny, con/sin espacio. 'Guillén' suelto no es alias."
+
+# Contexto electoral genérico: se SUMA a context_any de todo candidato cuando el
+# alias coincide es de 1 token. NO se usa para saltar ruido_otra_contienda
+# (ahí manda solo context_any del candidato).
+election_context:
+  - "eleccion"
+  - "sondeo"
+  - "encuesta"
+  - "voto"
+  - "votar"
+  - "campaña"
+  - "debate"
+  - "papeleta"
+
+# Menciones de contexto que SÍ cuentan como 'sobre la elección' sin candidato específico
+election_generic:
+  terms:
+    - "eleccion"            # a suelo: matchea "elecciones", "elección"
+    - "elecciones Portoviejo"
+    - "eleccion Portoviejo"
+    - "alcaldía Portoviejo"
+    - "alcaldia Portoviejo"
+    - "29 de noviembre"
+    - "silencio electoral"
+    - "debate Portoviejo"
+  notes: "Para share of voice genérico y grupo control."
+
+# Páginas/grupos que NO deben contaminar
+global_negative_terms:
+  - "Casanova"           # prefectura
+  - "prefectura de Manabí"
+  - "Marcos Zambrano"    # ADN prefecto
+  - "Manta"              # otra contienda (salvo mención explícita Portoviejo)
+  - "Chone"
+  - "CPCCS"
+
+global_negative_notes: "Aplicar antes del matching de candidatos."
