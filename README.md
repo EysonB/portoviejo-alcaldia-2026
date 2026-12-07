@@ -60,3 +60,15 @@ py -3 src/analyze/eval_classifier.py    # evaluación del clasificador (gold set
 Solo datos públicos y agregados. **No se publican comentarios crudos ni
 identidades de comentaristas** (los autores se guardan como hash). Las carpetas
 `data/` y la sesión de scraping quedan fuera del repositorio (ver `.gitignore`).
+
+Conclusión (Análisis humano)
+
+Este trabajo analizó 1 485 comentarios públicos de Facebook, recogidos en 15 publicaciones de medios, influencers y candidatos entre septiembre y noviembre de 2026, durante la campaña a la Alcaldía de Portoviejo. De ese total, 638 comentarios se refieren a la elección y 634 mencionan a algún candidato.
+
+Hallazgo principal. Aproximadamente uno de cada cuatro comentarios electorales expresa negatividad: ~27% (IC95: 21–34%). La cifra proviene de la validación contra 200 comentarios etiquetados manualmente. El clasificador automático, basado en léxico y reglas, arrojó solo 11.9%. La validación mostró que subestimaba la negatividad, porque detectaba apenas 28% de los comentarios negativos (recall ponderado = 0.28, IC95: 0.19–0.39).
+
+Qué significa. El clima observado en estos comentarios incluye una proporción considerable de expresiones negativas. Con la evidencia actual no es posible decir si esa proporción es mayor que la de otros temas o de otras regiones. Tampoco es posible distinguir entre críticas legítimas, burla e insulto. La hipótesis de que la política genera más negatividad en redes, especialmente en la Costa, queda planteada y todavía sin contrastar.
+
+Por qué no se reportan cifras por candidato. Como el clasificador no superó la validación, la postura hacia cada candidato se presenta solo de forma descriptiva (número de comentarios y dirección), sin presentarla como medición confiable.
+
+Alcance. Los resultados describen el clima en los comentarios de las publicaciones analizadas. No representan la opinión del electorado ni predicen el resultado de la elección.
