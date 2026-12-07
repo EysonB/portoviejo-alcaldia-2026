@@ -61,7 +61,7 @@ Solo datos públicos y agregados. **No se publican comentarios crudos ni
 identidades de comentaristas** (los autores se guardan como hash). Las carpetas
 `data/` y la sesión de scraping quedan fuera del repositorio (ver `.gitignore`).
 
-Conclusión (Análisis humano)
+##Conclusión (Análisis humano)
 
 Este trabajo analizó 1 485 comentarios públicos de Facebook, recogidos en 15 publicaciones de medios, influencers y candidatos entre septiembre y noviembre de 2026, durante la campaña a la Alcaldía de Portoviejo. De ese total, 638 comentarios se refieren a la elección y 634 mencionan a algún candidato.
 
