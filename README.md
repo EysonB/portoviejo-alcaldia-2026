@@ -5,6 +5,8 @@ Análisis de sentimiento de comentarios en Facebook durante la campaña a la
 
 > Esto mide **clima en redes**, no intención de voto. No es una encuesta ni una predicción.
 
+![Dashboard del análisis](assets/dashboard.png)
+
 ## Datos
 
 - 15 posts de medios, influencers y candidatos (ventana sep–nov 2026).
